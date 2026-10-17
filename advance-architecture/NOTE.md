@@ -16,12 +16,20 @@ src/modules/            # src/modules is the root folder that contains the
 └── alarms/             # Reusable nestjs module.
     ├── application/    # Contains the application services. eg. facades, handlers and other application components representing application layer. It will communicate with the data 
     |   |                      access components, messages brokers etc other external systems through interfaces, hold ports
+    |   ├── commands/
+    |   ├── ports/                       # Ports (Contracts): The application layer defines abstract classes (ports) to set contracts for external interactions.
     |   ├── alarms.module.ts             # 
     |   |── alarms.services.ts           # 
     |   └── alarms.services.spec.ts      # 
-    ├── feedback/       # 
     ├── domain/         # Contains the domain models, value objects, domain events, and other specific components, all together representing the Domain Layer. 
+    |   ├── factories/
+    |   |── value-objects/
     ├── infrastructure/ # Contains the Data access components, message brokers, and other external systems which represents the infrastructure layer. Implements the interfaces AKA Ports that are defined by the application layer.
+    |   ├── persistence
+    |   |   ├── in-memory
+    |   |   ├── orm
+    |   ├──
+    |   └──
     └── presenters/     # Contains the controllers, gateways, and other user-facing components or APIs. also called the user interface or interface.
     ├── searching/      # 
     ├── feedback/       # 
