@@ -1,7 +1,7 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete } from '@nestjs/common';
-import { AlarmsService } from './alarms.service.js';
 import { CreateAlarmDto } from './dto/create-alarm.dto.js';
 import { UpdateAlarmDto } from './dto/update-alarm.dto.js';
+import { AlarmsService } from '../../application/alarms.service.js';
 
 @Controller('alarms')
 export class AlarmsController {
