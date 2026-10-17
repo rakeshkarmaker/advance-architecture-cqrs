@@ -1,17 +1,14 @@
 
-
-
 ## HEXAGONAL ARCHITECTURE IN NESTJS
 
-# MODULE SHAPE:
+# MODULE SHAPE
 
 - For a module called alarms, Advanced Architecture Structure will be like:
 - Controller: Responsible for Handling incoming requests and returning responses back to the clients.
 - Services: Represents the businesss logics.
 - Modules: Represents the bounded contexts, defining dependencies and the components belonging to each module.
 - DTO: Data Trasnfer Object
-- 
-
+-
 
 ```
 src/modules/            # src/modules is the root folder that contains the 
@@ -31,3 +28,45 @@ src/modules/            # src/modules is the root folder that contains the
     ├── forms/          # 
     └── dialogs/        # 
 ```
+
+# What is DDD?
+
+Domain-Driven Design (DDD) is a software development approach introduced by Eric Evans in his book Domain-Driven Design: Tackling Complexity in the Heart of Software. DDD focuses on modeling the core business domain and ensuring that software aligns with real-world business requirements.
+
+# Key Concepts of DDD
+
+- Domain — The area of knowledge or activity the software is designed for (e.g., banking, healthcare, e-commerce).
+- Entities — Objects with a unique identity that persists over time (e.g., a User, Order, or Invoice).
+- Value Objects — Objects that hold data but have no unique identity (e.g., Address, Money).
+- Aggregates — A cluster of entities and value objects treated as a single unit of consistency (e.g., an Order and its associated Order Items).
+- Repositories — Interfaces for retrieving and storing aggregates.
+- Services — Business logic that doesn’t naturally belong to an entity or value object.
+- Bounded Contexts — The logical boundaries within which a domain model is valid. Each bounded context has its own domain model and language.
+- Ubiquitous Language — A shared language between developers and domain experts to avoid miscommunication.
+
+# How DDD Works
+
+- Developers collaborate with domain experts to understand business needs.
+- They define a ubiquitous language to ensure clarity and consistency.
+- Business logic is encapsulated in aggregates and domain services.
+- Different bounded contexts prevent domain models from becoming too complex.
+- Infrastructure and database concerns are separated from domain logic.
+
+# Pros of DDD
+
+✔ Aligns software with business needs
+✔ Encourages modular design
+✔ Improves maintainability and scalability
+✔ Reduces technical debt by focusing on domain logic
+
+# Cons of DDD
+
+❌ Steep learning curve — Requires deep domain knowledge and discipline.
+❌ Overhead — Complex setup compared to traditional CRUD-based architectures.
+❌ Not suitable for simple applications — Best suited for complex business domains.
+
+# When to Use DDD
+
+✅ Complex business applications with intricate rules (e.g., banking, e-commerce).
+✅ Long-lived systems where maintainability is a priority.
+✅ Large teams where separation of concerns is essential.
