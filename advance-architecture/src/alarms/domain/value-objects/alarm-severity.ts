@@ -3,10 +3,10 @@
 //  Two value objects are considered equal when they have the same value, but not necessarily the save object. Value objects are often used to encapsulate and validate data, ensuring that the data adheres to certain rules or constraints. They can also be used to provide a more expressive and meaningful representation of the domain concepts, making the code more readable and maintainable.
 
 
-export class AlartmSeverity {
+export class AlarmSeverity {
     constructor(readonly value: 'critical' | 'high' | 'medium' | 'low') { }
 
-    equals(severity: AlartmSeverity) {
+    equals(severity: AlarmSeverity) {
         return this.value === severity.value;
     }
 }

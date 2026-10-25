@@ -5,8 +5,8 @@ import { Alarm } from "../../domain/alarm.js";
 // The port for the alarms repository, which defines the contract for the repository implementation. This is part of the application layer, and it should not depend on any specific implementation details of the repository. Instead, it should define the methods that the repository must implement, allowing for flexibility in how the repository is implemented (e.g., using different databases or storage mechanisms).
 // The repository interface should be defined in the application layer, and the actual implementation of the repository should be provided in the infrastructure layer. This allows for a clean separation of concerns and makes it easier to swap out different implementations of the repository without affecting the rest of the application.
 export abstract class AlarmRepository {
-    abstract findAll(): Promise<Alarm[]>;
-  abstract save(alarm: Alarm): Promise<void>;
+  abstract findAll(): Promise<Alarm[]>;
+  abstract save(alarm: Alarm): Promise<Alarm>;
 //   abstract findById(id: string): Promise<Alarm | null>;
 //   abstract update(id: string, alarm: Alarm): Promise<void>;
 //   abstract delete(id: string): Promise<void>;
