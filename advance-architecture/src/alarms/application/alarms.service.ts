@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { AlarmRepository } from './ports/alarm.repository.js';
+import { AlarmFactory } from '../domain/factories/alarm.factory.js';
 import { CreateAlarmCommand } from './commands/create-alarm.command.js';
 
 // Since the AlarmsService is part of the application layer, it should not directly depend on the DTOs from the presentation layer. Instead, it should depend on domain entities or value objects.
@@ -14,13 +16,21 @@ import { CreateAlarmCommand } from './commands/create-alarm.command.js';
 
 @Injectable()
 export class AlarmsService {
+  // Injecting the AlarmRepository and AlarmFactory into the AlarmsService constructor. This allows the service to use these dependencies without having to create them itself, promoting loose coupling and easier testing.
+  constructor(private readonly alarmRepository: AlarmRepository, private readonly alarmFactory: AlarmFactory) {}
   // create(createAlarmDto: any) {
-  create(createAlarmDto: CreateAlarmCommand) {
-    return 'This action adds a new alarm';
+  create(createAlarmCommand: CreateAlarmCommand) {
+    // uses alarmFactory to create a new alarm instance based on the data provided in the createAlarmDto. This encapsulates the creation logic within the factory, keeping the service focused on its primary responsibilities.
+    const alarm = this.alarmFactory.create(
+      createAlarmCommand.name,
+      createAlarmCommand.severity,
+    );
+    // uses the alarmRepository to save the newly created alarm instance to the database. This abstracts away the details of how the alarm is persisted, allowing the service to remain agnostic of the underlying data storage mechanism.
+    return this.alarmRepository.save(alarm);
   }
 
   findAll() {
-    return `This action returns all alarms`;
+    return this.alarmRepository.findAll();
   }
 
   // findOne(id: number) {
