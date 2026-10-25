@@ -1,34 +1,47 @@
 
-## HEXAGONAL ARCHITECTURE IN NESTJS
+# HEXAGONAL ARCHITECTURE IN NESTJS
 
-# MODULE SHAPE
+## MODULE SHAPE
 
-- For a module called alarms, Advanced Architecture Structure will be like:
-- Controller: Responsible for Handling incoming requests and returning responses back to the clients.
-- Services: Represents the businesss logics.
-- Modules: Represents the bounded contexts, defining dependencies and the components belonging to each module.
-- DTO: Data Trasnfer Object
--
+For a module called alarms, Advanced Architecture Structure will be like:
+
+- **Controller:** Responsible for Handling incoming requests and returning responses back to the clients.
+- **Services:** Represents the businesss logics.
+- **Modules:** Represents the bounded contexts, defining dependencies and the components belonging to each module.
+- **DTO:** Data Trasnfer Object
 
 ```
-src/modules/            # src/modules is the root folder that contains the 
+src/modules/                             # src/modules is the root folder that contains the 
 │
-└── alarms/             # Reusable nestjs module.
-    ├── application/    # Contains the application services. eg. facades, handlers and other application components representing application layer. It will communicate with the data 
-    |   |                      access components, messages brokers etc other external systems through interfaces, hold ports
+└── alarms/                              # Reusable nestjs module.
+    ├── application/                     # Contains the application services. eg. facades, handlers and other application components representing application layer. It will communicate with the data 
+    |   |                                  access components, messages brokers etc other external systems through interfaces, hold ports
     |   ├── commands/
     |   ├── ports/                       # Ports (Contracts): The application layer defines abstract classes (ports) to set contracts for external interactions.
+    |   |   └── alarm.repository.ts      # Port for the alarms repository, which defines the contract for the repository implementation.
+    |   |
     |   ├── alarms.module.ts             # 
     |   |── alarms.services.ts           # 
     |   └── alarms.services.spec.ts      # 
-    ├── domain/         # Contains the domain models, value objects, domain events, and other specific components, all together representing the Domain Layer. 
+    |
+    ├── domain/                          # Contains the domain models, value objects, domain events, and other specific components, all together representing the Domain Layer. 
     |   ├── factories/
     |   |── value-objects/
-    ├── infrastructure/ # Contains the Data access components, message brokers, and other external systems which represents the infrastructure layer. Implements the interfaces AKA Ports that are defined by the application layer.
-    |   ├── persistence
-    |   |   ├── in-memory
-    |   |   ├── orm
-    |   ├──
+    |
+    ├── infrastructure/                  # Contains the Data access components, message brokers, and other external systems which represents the infrastructure layer. Implements the interfaces AKA Ports that are defined by the application layer.
+    |   ├── persistence/                 # Contains the Adapters that will allow interaction betweek different data sources. eg. use typeorm with pg & in memory database for demonstration.
+    |   |   ├── in-memory/               # use typeorm with postgresql
+    |   |   |   ├── entities/ alarm.entity.ts                   # This entity class represents the database table & will be used by typeorm to map the data to and from the database.
+    |   |   |   ├── mapper/alarm.mapper.ts                      # This mapper class exposes 2 static method toDomain & toPersistence.
+    |   |   |   ├── repositories/alarm.repository.ts            # Will implement the respository -Delegating the calls to the negative type repository, which is injected through te constructor.
+    |   |   |   └── in-memory-persistance.module.ts             #
+    |   |   |
+    |   |   └── orm/                     # use in memory database for demonstration.
+    |   |       ├── entities/ alarm.entity.ts #
+    |   |       ├── mapper/alarm.mapper.ts
+    |   |       └── repositories/alarm.repository.ts
+    |   |       └── in-memory-persistance.module.ts
+    |   ├── 
     |   └──
     └── presenters/     # Contains the controllers, gateways, and other user-facing components or APIs. also called the user interface or interface.
     ├── searching/      # 
@@ -37,11 +50,11 @@ src/modules/            # src/modules is the root folder that contains the
     └── dialogs/        # 
 ```
 
-# What is DDD?
+## What is DDD?
 
 Domain-Driven Design (DDD) is a software development approach introduced by Eric Evans in his book Domain-Driven Design: Tackling Complexity in the Heart of Software. DDD focuses on modeling the core business domain and ensuring that software aligns with real-world business requirements.
 
-# Key Concepts of DDD
+## Key Concepts of DDD
 
 - Domain — The area of knowledge or activity the software is designed for (e.g., banking, healthcare, e-commerce).
 - Entities — Objects with a unique identity that persists over time (e.g., a User, Order, or Invoice).
@@ -52,7 +65,7 @@ Domain-Driven Design (DDD) is a software development approach introduced by Eric
 - Bounded Contexts — The logical boundaries within which a domain model is valid. Each bounded context has its own domain model and language.
 - Ubiquitous Language — A shared language between developers and domain experts to avoid miscommunication.
 
-# How DDD Works
+## How DDD Works
 
 - Developers collaborate with domain experts to understand business needs.
 - They define a ubiquitous language to ensure clarity and consistency.
@@ -60,21 +73,46 @@ Domain-Driven Design (DDD) is a software development approach introduced by Eric
 - Different bounded contexts prevent domain models from becoming too complex.
 - Infrastructure and database concerns are separated from domain logic.
 
-# Pros of DDD
+## Pros of DDD
 
 ✔ Aligns software with business needs
 ✔ Encourages modular design
 ✔ Improves maintainability and scalability
 ✔ Reduces technical debt by focusing on domain logic
 
-# Cons of DDD
+## Cons of DDD
 
 ❌ Steep learning curve — Requires deep domain knowledge and discipline.
 ❌ Overhead — Complex setup compared to traditional CRUD-based architectures.
 ❌ Not suitable for simple applications — Best suited for complex business domains.
 
-# When to Use DDD
+## When to Use DDD
 
 ✅ Complex business applications with intricate rules (e.g., banking, e-commerce).
 ✅ Long-lived systems where maintainability is a priority.
 ✅ Large teams where separation of concerns is essential.
+
+## How to implement hexagonal architecture in a NestJS application ?
+
+**Ans:** By decoupling the application layer from infrastructure through the use of ports and adapters.
+
+## Implementing Ports and Adapters
+
+- **Defining Ports:** Ports establish contracts for external interactions. The speaker created an abstract AlarmRepository class containing findAll and save methods, choosing an abstract class over a TypeScript interface to ensure it remains available at runtime for NestJS dependency injection.
+
+- **Developing Adapters:** Two adapters were created to implement the repository port:
+TypeORM Adapter: Used for PostgreSQL database interactions, including an AlarmEntity for database mapping and an AlarmMapper to convert between domain models and persistence models.
+
+- **In-Memory Adapter:** Created as an alternative for demonstration purposes, mirroring the structure of the TypeORM adapter but utilizing a local map for data storage instead of a database.
+
+- **Binding Ports to Adapters:** Custom providers were used to bind the repository token to the chosen adapter, allowing the application to depend on the abstract port rather than a specific implementation.
+
+## Decoupling with Module Composition
+
+- **Infrastructure Module:** An AlarmsInfrastructureModule was established to export the appropriate persistence module based on the selected driver, enabling developers to swap infrastructure implementations easily.
+
+- **Module Composition Pattern:** The speaker implemented a withInfrastructure static method within the AlarmsModule, allowing for the injection of the required infrastructure module by the consumer.
+
+- **Application Bootstrapping:** A register method was added to the AppModule to handle configuration options, enabling the application to switch between the in-memory driver and the TypeORM/PostgreSQL driver via Docker, without modifying the core application logic.
+
+The final result is a flexible architecture where the application's business logic remains isolated from specific infrastructure details, providing the ability to swap databases or other external systems with minimal configuration changes.
