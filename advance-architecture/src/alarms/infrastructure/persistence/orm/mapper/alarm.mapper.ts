@@ -1,4 +1,5 @@
 import { Alarm } from "../../../../domain/alarm.js";
+import { AlarmSeverity } from "../../../../domain/value-objects/alarm-severity.js";
 import { AlarmEntity } from "../entities/alarm.entity.js";
 
 
@@ -6,7 +7,7 @@ import { AlarmEntity } from "../entities/alarm.entity.js";
 export class AlarmMapper {
     
     static toDomain(alarmEntity: AlarmEntity): Alarm { // Converts an AlarmEntity object to an Alarm object.
-        const alarmSeverity = new alarmSeverity(
+        const alarmSeverity = new AlarmSeverity (
             alarmEntity.severity as 'critical' | 'low' | 'medium' | 'high',
         );
         const alarmModel = new Alarm(alarmEntity.id, alarmEntity.name, alarmSeverity);
