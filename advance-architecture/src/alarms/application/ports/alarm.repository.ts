@@ -14,21 +14,21 @@ export abstract class AlarmRepository {
 
 
 
-
-// Here in ports, note that both the class and the functions/ methods are abstract. Meaning that they are not implemented here.
-// The actual implementation will be provided by the adapters.
-
-// NOTE: Instead of abstract classes we could have used interfaces here as well. But the reason we are using the Abstract Classes is that they serve as injection tokens for nestjs.
-// Where as interfaces are purely typescript constracts that are wiped out during compilation( Transpilation process), meaning they do not exist at runtime. so we cannot use them as injection tokens. So we are using abstract classes here to serve as injection tokens for nestjs dependency injection system.
-
-// What is Injection tokens?
-// In NestJS, injection tokens are unique identifiers that are used to register and retrieve dependencies from the dependency injection container. They allow you to define and manage dependencies in a flexible and decoupled way, enabling you to swap out implementations without changing the code that depends on them. Injection tokens can be strings, symbols, or classes, and they help ensure that the correct instance of a dependency is injected into a class or function when needed.
 /*
+Here in ports, note that both the class and the functions/ methods are abstract. Meaning that they are not implemented here.
+The actual implementation will be provided by the adapters.
+
+NOTE: Instead of abstract classes we could have used interfaces here as well. But the reason we are using the Abstract Classes is that they serve as injection tokens for nestjs.
+Where as interfaces are purely typescript constracts that are wiped out during compilation( Transpilation process), meaning they do not exist at runtime. so we cannot use them as injection tokens. So we are using abstract classes here to serve as injection tokens for nestjs dependency injection system.
+
+What is Injection tokens?
+In NestJS, injection tokens are unique identifiers that are used to register and retrieve dependencies from the dependency injection container. They allow you to define and manage dependencies in a flexible and decoupled way, enabling you to swap out implementations without changing the code that depends on them. Injection tokens can be strings, symbols, or classes, and they help ensure that the correct instance of a dependency is injected into a class or function when needed.
+
 For example:
 
 const ALARM_REPOSITORY = 'ALARM_REPOSITORY';
 
-// In your module, you would register the repository with this token:
+ In your module, you would register the repository with this token:
 @Module({
   providers: [
     {

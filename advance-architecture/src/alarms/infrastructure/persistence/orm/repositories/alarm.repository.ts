@@ -1,4 +1,4 @@
-// De
+// Delegating the calles to the native typeorm resository, which is injected into the constructor.
 
 import { Injectable } from "@nestjs/common";
 import { Repository } from "typeorm"; // The Repository class is a generic class provided by TypeORM that provides methods for interacting with the database. It is used to perform CRUD operations on the database table associated with the entity class. In this case, we are using the Repository class to interact with the alarms table in the database, which is represented by the AlarmEntity class.
