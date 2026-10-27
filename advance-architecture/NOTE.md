@@ -11,6 +11,7 @@ For a module called alarms, Advanced Architecture Structure will be like:
 - **DTO:** Data Trasnfer Object
 
 ```
+text
 src/modules/        # src/modules is the root folder that contains the 
 │
 └── alarms/             # Reusable nestjs module.
@@ -126,15 +127,17 @@ The final result is a flexible architecture where the application's business log
 - Application layer expects the domain model, which is Alarm class. (application)
 - Our Infrastructure layer expects and knows about the entity in the persistence model, which is the AlarmEntity in orm or in-memory (db)
 
+## Testing with curl commands
 
-## Testing with curl commands:
--  curl -X POST http://localhost:3000/alarms -H "Content-Type: application/json" -d '{"name": "Test Alarms", "severity": "high"}'
--   curl -X GET http://localhost:3000/alarms
+- curl -X POST <http://localhost:3000/alarms> -H "Content-Type: application/json" -d '{"name": "Test Alarms", "severity": "high"}'
+- curl -X GET <http://localhost:3000/alarms>
+
 ## Alarm Module Architecture
 
 ### Ports & Adapters
 
 ```
+text
 ┌─────────────────────────────────────────────────────────────────┐
 │  PRESENTER LAYER                                                │
 │  └─ AlarmsController  ──┐                                     │
@@ -173,6 +176,7 @@ The final result is a flexible architecture where the application's business log
 ### Dependency Flow
 
 ```
+text
 AppModule.register(options)
   │
   ▼

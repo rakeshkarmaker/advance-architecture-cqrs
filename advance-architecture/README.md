@@ -1,7 +1,31 @@
 # advance-architecture
 
+## Hexagonal Arcitecture
+
 Hexagonal Architecture (Ports & Adapters) in NestJS — a production-oriented, domain-driven module structure that keeps business logic isolated from infrastructure so you can swap databases, message brokers, or external APIs without touching application code.
 
+![Hexagonal Architecture — Ports & Adapters](./assets/hexagonal-architecture.webp)
+
+*Hexagonal Architecture — application layer isolated by ports, infrastructure provides adapters.*
+
+---
+
+## What is DDD?
+
+Domain-Driven Design (DDD) is a software development approach introduced by Eric Evans in his book Domain-Driven Design: Tackling Complexity in the Heart of Software. DDD focuses on modeling the core business domain and ensuring that software aligns with real-world business requirements.
+
+## Key Concepts of DDD
+
+- Domain — The area of knowledge or activity the software is designed for (e.g., banking, healthcare, e-commerce).
+- Entities — Objects with a unique identity that persists over time (e.g., a User, Order, or Invoice).
+- Value Objects — Objects that hold data but have no unique identity (e.g., Address, Money).
+- Aggregates — A cluster of entities and value objects treated as a single unit of consistency (e.g., an Order and its associated Order Items).
+- Repositories — Interfaces for retrieving and storing aggregates.
+- Services — Business logic that doesn’t naturally belong to an entity or value object.
+- Bounded Contexts — The logical boundaries within which a domain model is valid. Each bounded context has its own domain model and language.
+- Ubiquitous Language — A shared language between developers and domain experts to avoid miscommunication.
+
+---
 [![NestJS](https://img.shields.io/badge/NestJS-10+-red?logo=nestjs)](https://nestjs.com/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![TypeORM](https://img.shields.io/badge/TypeORM-ORM-informational)](https://typeorm.io/)
@@ -13,9 +37,9 @@ Hexagonal Architecture (Ports & Adapters) in NestJS — a production-oriented, d
 
 Most NestJS applications couple controllers and services directly to TypeORM repositories or database entities. That works until you need to:
 
-- Swap PostgreSQL for MongoDB or an in-memory store during testing
-- Replace a third-party SDK without rewriting business logic
-- Unit test services without spinning up a database
+- Swap PostgreSQL for MongoDB or an in-memory store during testing.
+- Replace a third-party SDK without rewriting business logic.
+- Unit test services without spinning up a database.
 
 **This project demonstrates how to decouple them** using Hexagonal Architecture: the application layer depends only on abstract *ports*, and the infrastructure layer provides concrete *adapters*.
 
@@ -57,7 +81,7 @@ graph TD
 ### What each layer owns
 
 | Layer | Responsibility |
-|---|---|
+| --- | --- |
 | **Presenter** | HTTP controllers — handles requests/responses, knows nothing about DB |
 | **Application** | Business services + commands — depends only on port interfaces |
 | **Domain** | Pure domain models (`Alarm`), factories, value objects — zero infrastructure imports |
@@ -120,9 +144,11 @@ flowchart TD
 ## 🧩 Key Design Decisions
 
 ### 1. Ports as abstract classes, not just TypeScript interfaces
+
 `AlarmRepository` is an abstract class so NestJS DI can resolve it at runtime as a token — interfaces alone disappear after compilation.
 
 ### 2. Module composition (`withInfrastructure`)
+
 `AlarmsModule.withInfrastructure(infraModule)` lets `AppModule` inject the chosen persistence driver without the application layer knowing which one is active:
 
 ```ts
@@ -132,9 +158,11 @@ AlarmsModule.withInfrastructure(
 ```
 
 ### 3. Port-to-adapter binding lives in the infrastructure module
+
 `OrmPersistanceModule` owns `{ provide: AlarmRepository, useClass: OrmAlarmRepository }` and exports the token. The application layer only sees the export.
 
 ### 4. Boundaries
+
 - **Application layer** expects the domain model (`Alarm`).
 - **Infrastructure layer** knows the persistence entity (`AlarmEntity`) and maps between them via `AlarmMapper`.
 
@@ -143,7 +171,7 @@ AlarmsModule.withInfrastructure(
 ## 📚 DDD Concepts Applied
 
 | Concept | How it's used here |
-|---|---|
+| --- | --- |
 | **Bounded Context** | `alarms/` is its own module with clear boundaries |
 | **Entities / Value Objects** | `Alarm` is the domain aggregate root |
 | **Repositories** | `AlarmRepository` port defines `findAll` / `save` contracts |
@@ -181,13 +209,14 @@ npm run start:dev:orm
 ```
 
 ### Environment
+
 Set `PERSISTANCE_TYPE=orm` or `PERSISTANCE_TYPE=in-memory` to select the driver at bootstrap.
 
 ---
 
 ## 🧪 API Examples
 
-Create an alarm:
+Create an alarm [POST]:
 
 ```bash
 curl -X POST http://localhost:3000/alarms \
@@ -195,13 +224,14 @@ curl -X POST http://localhost:3000/alarms \
   -d '{"name": "Test Alarm", "severity": "high"}'
 ```
 
-List alarms:
+List alarms [GET]:
 
 ```bash
 curl -X GET http://localhost:3000/alarms
 ```
 
 > **Windows PowerShell note:** PowerShell mangles JSON braces. Use `Invoke-WebRequest` or store the body in a variable:
+>
 > ```powershell
 > $body = '{"name": "Test Alarm", "severity": "high"}'
 > Invoke-WebRequest -Uri http://localhost:3000/alarms -Method Post -Headers @{"Content-Type"="application/json"} -Body $body
@@ -221,5 +251,9 @@ curl -X GET http://localhost:3000/alarms
 
 Built as part of an advanced NestJS architecture exercise. Open to discussing hexagonal architecture, DDD, and backend design.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://linkedin.com/in/yourprofile)
-[![Email](https://img.shields.io/badge/Email-Contact-red?logo=gmail)](mailto:you@example.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue?logo=linkedin)](https://linkedin.com/in/rakeshkarmaker)
+[![Email](https://img.shields.io/badge/Email-Contact-red?logo=gmail)](mailto:rakeshkarmaker@yahoo.com)
+[![Facebook](https://img.shields.io/badge/Facebook-Follow-blue?logo=facebook)](https://facebook.com/iamrakesh14)
+[![Website](https://img.shields.io/badge/Website-Visit-orange?logo=google-chrome)](https://rakeshkarmaker.me)
+[![Portfolio](https://img.shields.io/badge/Portfolio-View-purple)](https://rakeshkarmaker.me)
+[![Twitter](https://img.shields.io/badge/Twitter-Follow-black?logo=x)](https://twitter.com/rakeshkarmaker)
