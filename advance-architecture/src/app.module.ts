@@ -6,11 +6,13 @@ import { AlarmsModule } from './alarms/application/alarms.module.js';
 import { CoreModule } from './core/core.module.js';
 import { ApplicationBootstrapOptions } from './common/interfaces/application-bootstrap-options.interface.js';
 import { AlarmsInfrastructureModule } from './alarms/infrastructure/alarms-infrastructure.module.js';
+import { CqrsModule } from '@nestjs/cqrs';
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
+    CqrsModule.forRoot(),
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({
