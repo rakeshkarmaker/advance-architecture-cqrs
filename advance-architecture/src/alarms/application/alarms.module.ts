@@ -4,9 +4,10 @@ import { AlarmsController } from '../presenters/http/alarms.controller.js';
 import { AlarmFactory } from '../domain/factories/alarm.factory.js';
 import { AlarmRepository } from './ports/alarm.repository.js';
 import { OrmAlarmRepository } from '../infrastructure/persistence/orm/repositories/alarm.repository.js';
+import { CreateAlarmCommandHandler } from './commands/create-alarm.command-hander.js';
 @Module({
   controllers: [AlarmsController],
-  providers: [AlarmsService, AlarmFactory,
+  providers: [AlarmsService, AlarmFactory,CreateAlarmCommandHandler
     // { provide: AlarmRepository, useClass: OrmAlarmRepository } // This is commented out because we are now providing the AlarmRepository from the infrastructure module, which is imported in the withInfrastructure method below. This allows us to keep the application layer to be agnostic of the infrastructure layer.
   ],
   // exports: [AlarmRepository] // This is commented out because we are now exporting the AlarmRepository from the infrastructure module, which is imported in the withInfrastructure method below. This allows us to keep the application layer to be agnostic of the infrastructure layer.

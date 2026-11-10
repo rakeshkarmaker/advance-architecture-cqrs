@@ -12,7 +12,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
 @Module({
   imports: [
-    CqrsModule.forRoot(),
+    CqrsModule.forRoot(), // CQRS module added to the imports array, enabling the use of Command and Query patterns in the application.
     // Distributed tracing, auto-correlated logs, request/job metrics, error
     // telemetry, alarms, and more — out of the box. Sign up at https://observe.nestjs.com
     ObserveModule.forRoot({
