@@ -140,37 +140,37 @@ The final result is a flexible architecture where the application's business log
 text
 ┌─────────────────────────────────────────────────────────────────┐
 │  PRESENTER LAYER                                                │
-│  └─ AlarmsController  ──┐                                     │
-└───────────┬─────────────┘                                     │
-            │ HTTP request                                      │
-            ▼                                                   │
-┌───────────┴─────────────────────────────────────────────────┐  │
-│  APPLICATION LAYER                                            │  │
-│  AlarmsModule.withInfrastructure(infraModule)                 │  │
-│  ├─ AlarmsService  ── injects ── AlarmRepository (port token) │  │
-│  └─ AlarmFactory                                                    │  │
-└───────────┬───────────────────────────────────────────────────┘  │
-            │ depends on port (abstract)                          │
-            ▼                                                     │
-┌───────────┴───────────────────────────────────────────────────┐  │
-│  INFRASTRUCTURE LAYER (adapters)                                │  │
-│  AlarmsInfrastructureModule.use(driver)                         │  │
-│  ├─ OrmPersistanceModule                                        │  │
-│  │  ├─ imports TypeOrmModule.forFeature([AlarmEntity])        │  │
-│  │  ├─ provides AlarmRepository → OrmAlarmRepository           │  │
-│  │  │     OrmAlarmRepository injects Repository<AlarmEntity>  │  │
-│  │  └─ exports AlarmRepository                                 │  │
-│  │                                                              │  │
-│  └─ InMemoryPersistanceModule                                   │  │
-│     └─ provides AlarmRepository → InMemoryAlarmRepository       │  │
-│     └─ exports AlarmRepository                                  │  │
-└───────────┬───────────────────────────────────────────────────┘  │
-            │                                                     │
-            ▼                                                     │
-┌───────────┴───────────────────────────────────────────────────┐  │
-│  DOMAIN LAYER                                                   │  │
-│  └─ Alarm (domain model)  ← mapped by AlarmMapper ← AlarmEntity│  │
-└─────────────────────────────────────────────────────────────────┘
+│  └─ AlarmsController                                            │
+└───────────┬─────────────────────────────────────────────────────┘
+            │ HTTP request                                     
+            ▼                                                   
+┌───────────┴───────────────────────────────────────────────────┐
+│  APPLICATION LAYER                                            │
+│  AlarmsModule.withInfrastructure(infraModule)                 │
+│  ├─ AlarmsService  ── injects ── AlarmRepository (port token) │
+│  └─ AlarmFactory                                              │
+└───────────┬───────────────────────────────────────────────────┘
+            │ depends on port (abstract)                        
+            ▼                                                   
+┌───────────┴───────────────────────────────────────────────────┐ 
+│  INFRASTRUCTURE LAYER (adapters)                              │
+│  AlarmsInfrastructureModule.use(driver)                       │
+│  ├─ OrmPersistanceModule                                      │
+│  │  ├─ imports TypeOrmModule.forFeature([AlarmEntity])        │
+│  │  ├─ provides AlarmRepository → OrmAlarmRepository          │
+│  │  │     OrmAlarmRepository injects Repository<AlarmEntity>  │
+│  │  └─ exports AlarmRepository                                │
+│  │                                                            │
+│  └─ InMemoryPersistanceModule                                 │
+│     └─ provides AlarmRepository → InMemoryAlarmRepository     │
+│     └─ exports AlarmRepository                                │
+└───────────┬───────────────────────────────────────────────────┘
+            │
+            ▼ 
+┌───────────┴──────────────────────────────────────────────────────┐
+│  DOMAIN LAYER                                                    │
+│  └─ Alarm (domain model)  ← mapped by AlarmMapper ← AlarmEntity  │
+└──────────────────────────────────────────────────────────────────┘
 ```
 
 ### Dependency Flow
